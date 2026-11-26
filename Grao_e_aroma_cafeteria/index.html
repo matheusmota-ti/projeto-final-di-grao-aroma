@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grão &amp; Aroma | Catálogo da Cafeteria</title>
+  <meta name="description" content="Catálogo de cafés, doces e salgados da cafeteria Grão & Aroma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Barra de acessibilidade -->
+  <div class="a11y-bar" role="region" aria-label="Ferramentas de acessibilidade">
+    <div class="container">
+      <span>Acessibilidade</span>
+      <button type="button" id="font-dec" aria-label="Diminuir tamanho da fonte">A-</button>
+      <button type="button" id="font-inc" aria-label="Aumentar tamanho da fonte">A+</button>
+      <button type="button" id="theme-toggle" aria-pressed="false">Modo escuro</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="#inicio">Grão &amp; Aroma</a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a class="btn" href="login.html">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Carrossel -->
+    <section id="inicio" style="padding-top:2rem" aria-label="Destaques">
+      <div class="container">
+        <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Destaques da cafeteria">
+          <div class="slides" id="slides" aria-live="off">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=70" alt="Xícara branca de café fumegante sobre uma mesa de madeira">
+              <div class="slide-caption"><h2>Café fresco, todos os dias</h2><p>Grãos selecionados, torrados toda semana.</p><a class="btn" href="#catalogo">Ver catálogo</a></div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+              <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=70" alt="Interior aconchegante de cafeteria com mesas e luz suave" loading="lazy">
+              <div class="slide-caption"><h2>Um lugar para ficar</h2><p>Ambiente tranquilo para estudar, trabalhar ou conversar.</p><a class="btn" href="#contato">Fale conosco</a></div>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1400&q=70" alt="Croissants dourados recém-assados em uma bandeja" loading="lazy">
+              <div class="slide-caption"><h2>Padaria artesanal</h2><p>Folhados e bolos feitos na casa, ainda quentes.</p><a class="btn" href="#catalogo">Ver doces</a></div>
+            </div>
+          </div>
+          <button class="car-btn prev" id="prev" type="button" aria-label="Slide anterior">&#10094;</button>
+          <button class="car-btn next" id="next" type="button" aria-label="Próximo slide">&#10095;</button>
+          <div class="car-controls" id="dots">
+            <button class="pause" id="pause" type="button">Pausar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo: busca + abas + cards -->
+    <section id="catalogo">
+      <div class="container">
+        <h2>Nosso catálogo</h2>
+        <p class="section-sub">Pesquise pelo nome ou escolha uma categoria. Os resultados mudam na hora.</p>
+        <div class="search-box" role="search">
+          <label for="busca" class="sr-only" style="position:absolute;left:-999px">Pesquisar item</label>
+          <input type="search" id="busca" placeholder="Ex.: cappuccino, bolo, pão de queijo" autocomplete="off">
+          <button type="button" class="btn btn-outline" id="limpar">Limpar filtros</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Categorias">
+          <button class="tab" role="tab" aria-selected="true" data-cat="todos">Todos</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="cafes">Cafés</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="doces">Doces</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="salgados">Salgados</button>
+        </div>
+        <p class="result-info" id="info" role="status" aria-live="polite"></p>
+        <div class="grid" id="grid">
+          <article class="card" data-cat="cafes" data-name="espresso">
+            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=70" alt="Espresso em xícara pequena com crema dourada" loading="lazy">
+            <div class="card-body"><h3>Espresso</h3><p>Intenso e encorpado, com crema aveludada.</p><span class="price">R$ 6,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+          <article class="card" data-cat="cafes" data-name="cappuccino latte">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=70" alt="Cappuccino com arte em espuma de leite" loading="lazy">
+            <div class="card-body"><h3>Cappuccino</h3><p>Espresso, leite vaporizado e espuma cremosa.</p><span class="price">R$ 12,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+          <article class="card" data-cat="cafes" data-name="café coado filtrado">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=70" alt="Café coado servido em copo de vidro" loading="lazy">
+            <div class="card-body"><h3>Café coado</h3><p>Método filtrado, notas de chocolate e caramelo.</p><span class="price">R$ 8,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+          <article class="card" data-cat="doces" data-name="bolo de cenoura chocolate">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=70" alt="Fatia de bolo de chocolate com cobertura" loading="lazy">
+            <div class="card-body"><h3>Bolo de chocolate</h3><p>Massa macia com cobertura de chocolate meio amargo.</p><span class="price">R$ 14,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+          <article class="card" data-cat="salgados" data-name="croissant folhado">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=70" alt="Croissant folhado dourado" loading="lazy">
+            <div class="card-body"><h3>Croissant</h3><p>Folhado amanteigado, crocante por fora e macio por dentro.</p><span class="price">R$ 10,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+          <article class="card" data-cat="salgados" data-name="pão de queijo mineiro">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=70" alt="Cesta com pães de queijo dourados" loading="lazy">
+            <div class="card-body"><h3>Pão de queijo</h3><p>Receita mineira, servido quentinho.</p><span class="price">R$ 7,00</span><a class="btn" href="#contato">Pedir</a></div>
+          </article>
+        </div>
+        <p class="empty" id="vazio" hidden>Nenhum item encontrado. Tente outra palavra ou clique em “Limpar filtros”.</p>
+      </div>
+    </section>
+
+    <!-- Cartões explicativos -->
+    <section id="diferenciais" class="info-section">
+      <div class="container">
+        <h2>Como funciona e por que escolher a gente</h2>
+        <p class="section-sub">Do grão à xícara, três passos simples e três compromissos.</p>
+        <div class="grid">
+          <article class="info-card"><span class="icon" aria-hidden="true">🔎</span><h3>1. Escolha</h3><p>Navegue pelo catálogo e filtre por categoria.</p></article>
+          <article class="info-card"><span class="icon" aria-hidden="true">💬</span><h3>2. Peça</h3><p>Envie seu pedido pelo formulário de contato.</p></article>
+          <article class="info-card"><span class="icon" aria-hidden="true">☕</span><h3>3. Aproveite</h3><p>Retire no balcão ou receba na mesa.</p></article>
+          <article class="info-card"><span class="icon" aria-hidden="true">🌱</span><h3>Origem sustentável</h3><p>Grãos de pequenos produtores, com comércio justo.</p></article>
+          <article class="info-card"><span class="icon" aria-hidden="true">🔥</span><h3>Torra fresca</h3><p>Torrefação semanal para manter o aroma.</p></article>
+          <article class="info-card"><span class="icon" aria-hidden="true">♿</span><h3>Espaço acessível</h3><p>Ambiente e site pensados para todas as pessoas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="container contact-wrap">
+        <div>
+          <h2>Fale com a gente</h2>
+          <p class="section-sub">Dúvidas, encomendas ou sugestões? Respondemos em até 1 dia útil.</p>
+          <p><strong>Endereço:</strong> Rua dos Grãos, 123 – Brasília/DF<br><strong>Horário:</strong> Seg a Sáb, 7h às 20h</p>
+        </div>
+        <form class="form" id="form-contato" novalidate>
+          <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro"><p class="error" id="nome-erro" role="alert"></p></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erro"><p class="error" id="email-erro" role="alert"></p></div>
+          <div class="field"><label for="assunto">Assunto</label><input id="assunto" name="assunto" type="text" required aria-describedby="assunto-erro"><p class="error" id="assunto-erro" role="alert"></p></div>
+          <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required aria-describedby="mensagem-erro"></textarea><p class="error" id="mensagem-erro" role="alert"></p></div>
+          <button class="btn" type="submit">Enviar mensagem</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div><h3>Grão &amp; Aroma</h3><p>Café de verdade, feito com cuidado desde 2015.</p></div>
+        <nav aria-label="Links rápidos"><h3>Links rápidos</h3><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#contato">Contato</a></li><li><a href="login.html">Entrar</a></li></ul></nav>
+        <div><h3>Contato</h3><ul><li>(61) 3000-0000</li><li>contato@graoearoma.example</li><li>Rua dos Grãos, 123 – Brasília/DF</li></ul></div>
+        <div><h3>Redes sociais</h3><ul><li><a href="#" aria-label="Instagram da Grão & Aroma">Instagram</a></li><li><a href="#" aria-label="Facebook da Grão & Aroma">Facebook</a></li><li><a href="#" aria-label="WhatsApp da Grão & Aroma">WhatsApp</a></li></ul></div>
+      </div>
+      <p class="copy">&copy; 2026 Grão &amp; Aroma. Projeto acadêmico fictício. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
